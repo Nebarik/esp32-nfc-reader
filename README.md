@@ -4,6 +4,8 @@ A combination of a NFC tag reader for a ESP32, and Home and Music Assistant auto
 
 Combined they allow you to setup a way for you to scan a NFC tag (eg a NFC sticker hidden in a CD case) on the reader, then magically that album plays on some nearby speakers. 
 
+[Video Demo](https://i.imgur.com/BuXSYg2.mp4)
+
 ![image](images/playing.jpeg)
 
 ## Why does this exist?
