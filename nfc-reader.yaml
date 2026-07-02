@@ -1,0 +1,31 @@
+esphome:
+  name: nfc-reader
+
+esp32:
+  board: esp32-c3-devkitm-1
+  variant: esp32c3
+  framework:
+    type: esp-idf
+
+# Update with your 2.4GHz wifi details
+wifi:
+  ssid: "wifi-name"
+  password: "wifi-password"
+
+api:
+
+ota:
+  - platform: esphome
+
+i2c:
+  sda: 1
+  scl: 0
+  scan: true
+  id: i2c_bus
+
+pn532_i2c:
+  i2c_id: i2c_bus
+  update_interval: 1s
+  on_tag:
+    then:
+      - homeassistant.tag_scanned: !lambda 'return x;'

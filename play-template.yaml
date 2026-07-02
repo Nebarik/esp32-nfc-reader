@@ -1,0 +1,20 @@
+alias: Play CD from NFC Tag
+description: Play specific albums based on scanned NFC tag
+triggers:
+  - event_type: tag_scanned
+    trigger: event
+conditions:
+  - condition: template
+    value_template: "{{ trigger.event.data.tag_id in media_map }}"
+actions:
+  - action: media_player.play_media
+    target:
+      entity_id: media_player.EDIT_ME
+    data:
+      media:
+        media_content_id: "{{ media_map.get(trigger.event.data.tag_id) }}"
+        media_content_type: music
+        metadata: {}
+mode: single
+variables:
+  media_map: |
